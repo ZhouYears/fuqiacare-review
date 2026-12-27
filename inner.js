@@ -18,9 +18,15 @@
       const url = new URL(location.href);
       url.searchParams.delete('need');
       for (const need of needs) url.searchParams.append('need', need);
-      try {history.replaceState(history.state, '', url)} catch {}
+      try {history.replaceState(history.state, '', url)} catch { /* Some embedded browsers disallow history changes. */ }
     }
-    const selected=new URL(location.href).searchParams.getAll('need'); if(selected.length){chooser.querySelectorAll('input').forEach(input=>input.checked=selected.includes(input.value));filterServices()} chooser.addEventListener('change', filterServices);
+    chooser.addEventListener('change', () => filterServices());
+    // Resume a filtered list on static hosting as well as server-rendered pages.
+    const selected=new URL(location.href).searchParams.getAll('need');
+    if (selected.length) {
+      chooser.querySelectorAll('[name="need"]').forEach(input => { input.checked = selected.includes(input.value); });
+      filterServices();
+    }
     chooser.addEventListener('submit', event => {
       event.preventDefault();
       filterServices();
@@ -75,8 +81,11 @@
     const all = [...root.querySelectorAll('.faq-list details')];
     const empty = root.querySelector('.in-empty');
     function filterQuestions() {
-      const query = search.value.trim().toLowerCase();
-      all.forEach(item => { item.hidden = !item.textContent.toLowerCase().includes(query); });
+      const words = search.value.trim().toLowerCase().split(/[\s，,]+/).filter(Boolean);
+      all.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.hidden = !words.every(word => text.includes(word));
+      });
       empty.hidden = all.some(item => !item.hidden);
     }
     search.addEventListener('input', filterQuestions);

@@ -6,16 +6,7 @@
 
     <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'">
     <link rel="icon" href="../mark.svg" type="image/svg+xml">
-    <script>
-document.addEventListener("error",function(e){
-  const img=e.target
-  if(!(img instanceof HTMLImageElement)||img.dataset.retried||!img.getAttribute('src'))return
-  const src=new URL(img.src,location.href)
-  if(src.origin!==location.origin)return
-  img.dataset.retried="1"
-  setTimeout(function(){if(img.isConnected&&!img.naturalWidth){src.searchParams.set("retry","1");img.src=src.href}},800)
-},true)
-</script>
+
     <style>
 @font-face{font-family:FQ;src:url(../titles.woff2) format("woff2");font-display:swap;font-weight:700 900}
 :root{
@@ -43,9 +34,10 @@ svg{display:block;flex-shrink:0}
 .serif,.center-title{font-family:var(--serif);font-weight:800;letter-spacing:.025em}
 .skip{position:fixed;left:15px;top:-100px;z-index:100;background:white;padding:12px}
 .skip:focus{top:15px}
+h1,h2,h3,.faq-list summary,.guide strong,.subline,.quick small,.hero-copy>p,.outro p,.q-tip{text-wrap:balance}
 .btn,.text-link,.font-switch,.to-top{display:inline-flex;align-items:center;justify-content:center;gap:.56em;font-weight:600}
-.btn{min-height:2.85rem;padding:.65em 1.54em;color:white;background:var(--green);border:1px solid var(--green);border-radius:999px;font-size:.94rem;line-height:1.45;transition:background .18s,box-shadow .18s,transform .18s}
-.btn:hover{background:#07533f;box-shadow:0 6px 16px #13382b22;transform:translateY(-1px)}
+.btn{min-height:2.85rem;padding:.65em 1.54em;color:white;background:var(--green);border:1px solid var(--green);border-radius:999px;font-size:.94rem;line-height:1.45;transition:background .18s,box-shadow .18s}
+.btn:hover{background:#07533f;box-shadow:0 6px 16px #13382b22}
 .btn.outline{color:var(--ink);background:#ffffffa8;border-color:#739387}
 .btn.outline:hover{background:var(--mint)}
 .btn.full{width:100%}
@@ -62,7 +54,8 @@ svg{display:block;flex-shrink:0}
 .top-phone:hover span{text-decoration:underline;text-underline-offset:4px}
 .site-head nav{gap:clamp(20px,2.55vw,46px);font-size:.925rem;color:#202f29}
 .site-head nav a{position:relative;display:block;padding:14px 0}
-.site-head nav a:hover,.site-head nav a[aria-current]{color:var(--green);font-weight:600}
+.site-head nav a:hover,.site-head nav a[aria-current]{color:var(--green)}
+.site-head nav a[aria-current]{font-weight:600}
 .site-head nav a[aria-current]:after{content:"";background:var(--green);height:2.5px;width:1.35em;position:absolute;bottom:4px;left:50%;transform:translateX(-50%);border-radius:2px}
 .head-actions{gap:1.32rem}
 .head-actions .btn{font-size:.895rem;min-height:40px;padding:.6em 1.42em}
@@ -78,7 +71,7 @@ svg{display:block;flex-shrink:0}
 .hero-inner{min-height:clamp(500px,41.6vw,690px);display:flex;align-items:center;padding-block:3.5rem 7rem}
 .hero-copy{max-width:46%}
 .hero h1{font-size:clamp(42px,4.39vw,70px);line-height:1.36;letter-spacing:.035em;color:#123d2d}
-.hero h1 span{display:block;position:relative;width:fit-content;max-width:100%}
+.hero h1 span{display:block;text-wrap:balance;position:relative;width:fit-content;max-width:100%}
 .hero h1 span+span{color:#105f41;background:linear-gradient(105deg,#133e2e 10%,#0b6745 56%);background-clip:text;-webkit-text-fill-color:transparent}
 .sun{width:1.12em;position:absolute;top:-.07em;left:91%}
 .swoop{width:73%;position:absolute;bottom:-.15em;right:0;height:.32em}
@@ -95,7 +88,7 @@ svg{display:block;flex-shrink:0}
 .quick b{display:block;font-size:1.05rem;font-weight:600}
 .quick small{display:block;font-size:.84rem;color:var(--muted);margin-top:.24em}
 .quick a>svg{margin-left:auto;color:#7b887e;transition:transform .2s}
-.quick a:hover>svg{transform:translateX(5px)}
+
 .quick a:hover b{color:#08835d}
 .home-services{padding-block:clamp(50px,4.65vw,76px) 3.2rem;text-align:center}
 .center-title,.section-copy h2,.home-faq h2{font-size:clamp(1.85rem,2.55vw,2.35rem);line-height:1.42}
@@ -104,13 +97,13 @@ svg{display:block;flex-shrink:0}
 .leaves:last-child{transform:scaleX(-1)}
 .subline{color:var(--muted);font-size:.975rem;text-align:center;margin-top:.85em}
 .service-deck{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(9px,1vw,18px);margin-top:2.2rem}
-.service-tile,.find-tile{overflow:hidden;background:white;border-radius:15px;box-shadow:0 4px 16px #163f3210,0 0 0 1px #12392d09;transition:transform .22s,box-shadow .22s}
-.service-tile:hover,.find-tile:hover{transform:translateY(-5px);box-shadow:0 12px 24px #1036261a}
+.service-tile,.find-tile{overflow:hidden;background:white;border-radius:15px;box-shadow:0 4px 16px #163f3210,0 0 0 1px #12392d09;transition:box-shadow .22s}
+.service-tile:hover,.find-tile:hover{box-shadow:0 12px 24px #1036261a}
 .service-tile>div{aspect-ratio:1.34;overflow:hidden}
-.service-tile img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.service-tile img{width:100%;height:100%;object-fit:cover;transition:transform .38s}
 .service-tile h3{display:flex;align-items:center;justify-content:center;gap:.32em;font-size:clamp(1rem,1.35vw,1.23rem);line-height:1.5;margin:.75em auto .32em}
 .service-tile svg{color:var(--green)}
-.service-tile p{font-size:clamp(.74rem,.98vw,.91rem);color:var(--muted);margin-bottom:1.23em;padding-inline:3px}
+.service-tile p{font-size:clamp(.81rem,.98vw,.91rem);text-wrap:balance;color:var(--muted);margin-bottom:1.23em;padding-inline:3px}
 .find-tile{display:none}
 .need-help,.step-links{display:flex;align-items:center;justify-content:center;gap:.6em;margin-top:2.15rem;color:var(--muted);font-size:.9rem}
 .need-help .text-link{margin-left:.5rem}
@@ -135,7 +128,7 @@ svg{display:block;flex-shrink:0}
 .guides-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%}
 .guide>div{aspect-ratio:1.77;overflow:hidden;border-radius:17px;background:#f2eee3}
 .guide img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform .35s}
-.guide:hover img{transform:scale(1.04)}
+
 .guide small{display:block;color:var(--green);font-size:.87rem;letter-spacing:.05em;margin:1.12em 0 .39em}
 .guide strong{display:block;font-size:1.16rem;font-weight:600;line-height:1.65}
 .guide:hover strong{color:var(--green)}
@@ -188,7 +181,10 @@ svg{display:block;flex-shrink:0}
 .area-field input{padding-left:2.6em}
 .q-tip{text-align:center;font-size:.79rem;color:var(--muted);margin-top:.77em}
 .form-alert:not(:empty){margin-top:1rem;color:#a34524}
-.review-heading{justify-content:space-between;gap:1em}
+.review-heading{justify-content:space-between;gap:.55em;flex-wrap:wrap}
+.review-heading button,.request-box legend small{white-space:nowrap}
+.review-heading button,.call-now,[data-copy]{min-height:44px}
+.call-now{font-variant-numeric:tabular-nums}
 .review-text{background:var(--mint);padding:1em;border-radius:12px;color:#334c40;line-height:1.85;margin:1.2em 0 .7em}
 .call-now{margin-left:1em}
 #lead-form{border-top:1px solid var(--line);margin-top:1em;padding-top:1.1em}
@@ -202,6 +198,7 @@ svg{display:block;flex-shrink:0}
 .home-faq{display:grid;grid-template-columns:32% 63%;gap:5%;padding:clamp(65px,6vw,98px) 0}
 .home-faq h2{margin-top:.32em}
 .home-faq p{margin:1em 0 1.5em}
+.home-faq .text-link{min-height:44px;width:fit-content;display:flex}
 .faq-list details{border-bottom:1px solid var(--line)}
 .faq-list details:first-child{border-top:1px solid var(--line)}
 .faq-list summary{list-style:none;display:flex;align-items:center;padding:1em .3em 1em 0;gap:1em;font-size:1rem;font-weight:600;line-height:1.55}
@@ -238,11 +235,11 @@ svg{display:block;flex-shrink:0}
 .large .quick a{padding-inline:1.4vw}
 .large .q-options:not(.plans){grid-template-columns:1fr 1fr}
 @media(min-width:1051px) and (max-width:1320px){
- .large .site-head>.wrap{width:min(96%,1190px)}
- .large .site-head .logo{width:146px}
- .large .site-head nav{gap:1.3vw}
- .large .head-actions{gap:12px}
- .large .head-actions .btn{padding-inline:.9em}
+ .large .site-head>.wrap{width:min(96%,1240px)}
+ .large .site-head .logo{width:141px}
+ .large .site-head nav{gap:1.18vw}
+ .large .head-actions{gap:10px}
+ .large .head-actions .btn{padding-inline:.83em}
 }
 @media(max-width:1199px){
  .wrap{width:91%}
@@ -260,7 +257,9 @@ svg{display:block;flex-shrink:0}
  .site-head>.wrap{min-height:72px}
  .site-head nav,.site-head nav a[aria-current]:after{display:none}
  .menu-toggle,.site-head nav .nav-extra{display:block}
- .head-actions{gap:22px}
+ .head-actions{gap:20px}
+ .menu-toggle{min-width:40px;min-height:44px}
+ .menu-toggle svg{margin:auto}
  .site-head.open nav{display:grid;position:absolute;top:100%;left:0;width:100%;grid-template-columns:1fr 1fr;padding:1rem 5% 1.5rem;gap:0 12px;background:white;border-top:1px solid var(--line);box-shadow:0 18px 28px #133a2924}
  .site-head.open nav a{border-bottom:1px solid var(--line);text-align:center;font-size:1rem}
  .quick a>svg{display:none}
@@ -314,7 +313,8 @@ svg{display:block;flex-shrink:0}
  .guide strong{font-size:1.04rem;line-height:1.55}
  .home-steps h3{font-size:1.06rem}
  .two-col,.home-fees .two-col,.home-faq{grid-template-columns:1fr;gap:1.9rem;max-width:640px}
- .home-faq>div:first-child :is(p,a){display:none}
+ .home-faq>div:first-child :is(p,a[href="#quote"]){display:none}
+ .home-faq>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
  .q-options:not(.plans){grid-template-columns:repeat(4,1fr)}
  .foot-main,.outro .wrap{flex-wrap:wrap;gap:1.5rem}
  .foot-main nav{order:3;width:100%;gap:.8em 1.5em}
@@ -333,7 +333,7 @@ svg{display:block;flex-shrink:0}
  .head-actions .btn{gap:.4em;padding:.62em 1em;font-size:clamp(14px,3.7vw,16px)}
  .head-actions .font-switch{display:none}
  .site-head nav .font-switch{display:flex;grid-column:span 2;font-size:1rem;padding:.9rem 0 0}
- .menu-toggle{min-width:30px;min-height:44px}
+ .menu-toggle{width:40px;min-height:44px;display:grid;place-items:center}
  .hero-photo{position:relative;object-position:96% center;aspect-ratio:1.48;height:auto;max-height:390px}
  .hero:after{height:min(67.57vw,390px);background:linear-gradient(180deg,transparent 55%,#fcfbf342 69%,#fcfbf3ef 92%,#fcfbf3 100%)}
  .hero-inner{min-height:0;padding:0 0 4.5rem;justify-content:center;text-align:center;margin-top:max(-6.4vw,-40px)}
@@ -420,7 +420,7 @@ svg{display:block;flex-shrink:0}
  .site-head>.wrap{min-height:64px}
  .head-actions .btn{font-size:13px;padding:.6em .95em;min-height:36px}
  .quick a{padding:1rem 1.5vw;justify-content:center;gap:1.6vw}
- .quick small{font-size:11.5px}
+ .quick small{font-size:12px}
  .quick b{font-size:13.5px}
  .quick a>span{width:28px;height:28px}
  .report,.request-box{padding-inline:4vw;font-size:.94rem}
@@ -432,9 +432,92 @@ svg{display:block;flex-shrink:0}
  .q-options.plans{gap:.32rem}
  .step-links a{font-size:.76rem}
 }
+/* Keep desktop targets stable. Animate only artwork, never move buttons under the pointer. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .quick a:hover>svg{transform:translateX(4px)}
+ .service-tile:hover img,.guide:hover img{transform:scale(1.045)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero .swoop{animation:fq-underline .68s .08s both cubic-bezier(.25,.8,.45,1)}
+ .hero .sun{animation:fq-rise .65s both ease-out}
+ .faq-list details[open] p,[data-example]:not([hidden]),#quote-review:not([hidden]),#quote-sent:not([hidden]),.site-head.open nav,.mobile-contact:not([hidden]){animation:fq-in .22s ease-out}
+ .q-options span{transition:background-color .16s,border-color .16s}
+ @keyframes fq-underline{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes fq-rise{from{opacity:0;transform:translateY(5px) rotate(-7deg)}}
+ @keyframes fq-in{from{opacity:.45;transform:translateY(4px)}}
+}
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
- *{transition:none!important}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* Room for navigation and the phone without squeezing the wordmark. */
+@media(min-width:1051px) and (max-width:1320px){
+ .site-head>.wrap{width:93%}
+ .site-head nav{gap:1.5vw}
+ .site-head .logo{width:152px}
+ .head-actions{gap:14px}
+}
+@media(min-width:1380px){
+ :root:not(.large) .site-head>.wrap{width:min(92%,1340px)}
+ :root:not(.large) .site-head nav{gap:clamp(17px,1.62vw,29px)}
+ :root:not(.large) .site-head nav .nav-extra{display:block}
+}
+@media(min-width:701px) and (max-width:1199px){
+ .large .hero-actions{gap:10px}
+ .large .hero-actions .btn{padding-inline:.83em;font-size:.89rem;gap:.42em;white-space:nowrap}
+ .large .quick{grid-template-columns:1fr 1fr;padding:0}
+ .large .quick a{padding:1rem 2.5vw;justify-content:flex-start;gap:2vw}
+ .large .quick a:nth-child(odd){border-left:0}
+ .large .quick a:nth-child(n+3){border-top:1px solid var(--line)}
+ .large .quick a>svg{display:block}
+ .large .hero-copy>p{letter-spacing:0}
+ .large .q-options.plans{grid-template-columns:repeat(auto-fit,minmax(6.9em,1fr))}
+}
+@media(min-width:701px) and (max-width:930px){
+ .large .hero-photo{position:relative;object-position:95% 30%;width:100%;height:clamp(310px,45vw,385px)}
+ .large .hero:after{height:clamp(310px,45vw,385px);background:linear-gradient(transparent 58%,#fcfbf3)}
+ .large .hero-inner{min-height:0;padding:0 0 5rem;justify-content:center;text-align:center;margin-top:-2rem}
+ .large .hero-copy{width:100%;max-width:none}
+ .large .hero h1{font-size:2.17rem}
+ .large .hero h1 span{margin-inline:auto}
+ .large .hero-copy>p{margin:1rem auto 1.2rem}
+ .large .hero-actions{justify-content:center}
+ .large .hero-actions .btn{padding-inline:1.4em}
+}
+@media(min-width:931px) and (max-width:1080px){
+ .large .hero-inner{padding-block:2rem 5rem}
+ .large .hero-photo{object-position:64% 28%}
+ .large .hero-copy{max-width:48%}
+}
+@media(max-width:540px){
+ .large .review-heading h3{font-size:1.13rem}
+ .large .review-heading button{font-size:.9rem}
+ .large .choose-record{flex-wrap:wrap;gap:.5rem}
+ .large .call-now{display:flex;margin-left:0;justify-content:flex-start}
+ .large .service-tile p{padding-inline:.4em;font-size:.88rem}
+ .large .welcome-copy h2,.large .section-copy h2{font-size:clamp(1.24rem,7.15vw,1.6rem)}
+ .large .hero-copy>p br{display:none}
+ .large .hero-copy>p{line-height:1.65}
+ .large .quick small{font-size:clamp(.73rem,4vw,.85rem)}
+ .large .quick b{font-size:clamp(.84rem,5vw,1rem)}
+}
+@media(max-width:350px){
+ .large .review-heading h3{font-size:1.02rem}
+ .top-phone{padding-inline:.5em}
+ .head-actions{gap:6px}
+ .large .report dl>div{display:grid;gap:.3em}
+ .large .hero-actions .btn{font-size:.95rem}
+ .large .service-tile h3{font-size:1.03rem}
+}
+
+.mobile-contact{display:none}
+@media screen and (max-width:700px) and (min-height:460px){
+ :root{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .mobile-contact{position:fixed;z-index:8;bottom:0;inset-inline:0;display:grid;grid-template-columns:1fr 1.15fr;gap:10px;background:white;border-top:1px solid var(--line);box-shadow:0 -6px 22px #123a2a0c;padding:10px 5% calc(10px + env(safe-area-inset-bottom))}
+ .mobile-contact .btn{min-height:46px;padding-inline:.25em;gap:.35em;white-space:nowrap}
+ .site-head.open~.mobile-contact,body:has(main :is(input:not([type="checkbox"],[type="radio"]),textarea,select):focus) .mobile-contact{display:none}
+ .large .mobile-contact .btn{font-size:clamp(16px,4.8vw,19px)}
 }
 </style>
     <style>
@@ -499,7 +582,7 @@ svg{display:block;flex-shrink:0}
 .in-finder legend small {color:var(--muted);font-size:.88rem;font-weight:400}
 .in-finder legend svg,.in-pad h3 svg,.in-card-copy h3 svg,.in-note svg,.in-links svg {color:var(--green)}
 .in-choices {display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:1.1rem}
-.in-choices label {position:relative;cursor:pointer;display:flex}
+.in-choices label {text-wrap:balance;position:relative;cursor:pointer;display:flex}
 .in-choices input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .in-choices span {
   width:100%;display:flex;align-items:center;gap:.6rem;padding:.85rem;border-radius:.75rem;
@@ -522,7 +605,7 @@ svg{display:block;flex-shrink:0}
 .inner .in-card .in-card-copy > p {margin-top:.35rem;font-size:.96rem;line-height:1.7}
 .in-card:hover {border-color:#90b5a1}
 .in-card:hover :is(h2,h3) {color:var(--green)}
-@media (prefers-reduced-motion:no-preference){
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
   .in-card img {transition:transform .38s}
   .in-card:hover img {transform:scale(1.045)}
 }
@@ -654,7 +737,6 @@ svg{display:block;flex-shrink:0}
   .in-search input {padding:.8rem}
 }
 @media(max-width:560px){
-  .in-break {display:initial}
   .in-categories {gap:.45rem}
   .in-categories button {padding:.62rem .58rem}
   .in-articles .in-cards {grid-template-columns:1fr}
@@ -687,7 +769,21 @@ svg{display:block;flex-shrink:0}
   body.in-print-only .in-checklist label {break-inside:avoid;padding:1rem 0}
   body.in-print-only .in-paper {display:block!important;padding:1rem 0}
 }
+.in-finder legend {flex-wrap:wrap;gap:.3rem .6rem;text-wrap:balance}
+.in-finder legend small {white-space:nowrap}
+@media(min-width:971px) and (max-width:1320px){
+  .large .in-choices {grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:440px){
+  .large .in-related,.large .in-cards {grid-template-columns:1fr}
+  .large .in-finder legend {font-size:1.07rem}
+  .large .in-card-copy {padding:1rem}
+}
 </style>
+    <noscript><style>
+      .font-switch,.menu-toggle,.site-head nav .font-switch,.site-head nav .menu-consult{display:none}
+      @media(max-width:1050px){.site-head>.wrap{flex-wrap:wrap}.site-head nav{display:grid;grid-template-columns:repeat(4,1fr);width:100%;order:3;text-align:center;gap:0}.site-head nav a{padding:8px 0}}
+    </style></noscript>
     </head><body><div class="fq-review" style="background:#edf6ef;color:#14624b;padding:6px 10px;text-align:center;font:500 13px/1.55 system-ui,sans-serif">官网验收版　·　回电表单仅演示，电话可直接拨打</div><a class="skip" href="#main">跳到主要内容</a><header class="site-head" id="top"><div class="wrap">
     <a class="logo" href="../" aria-label="福洽百帮首页"><img src="../fq-logo.webp" width="810" height="270" alt="福洽百帮 · 上门养老服务"></a>
     <nav id="navigation" aria-label="网站导航"><a href="../"  >首页</a><a href="../services/"  >服务项目</a><a href="../process/"  >上门流程</a><a href="../feedback/"  >服务反馈</a><a href="../fees/"  >费用说明</a><a href="./" aria-current="page" >家属问答</a><a href="../articles/"  class="nav-extra">家属课堂</a><a href="../about/"  class="nav-extra">关于我们</a>
@@ -704,10 +800,10 @@ svg{display:block;flex-shrink:0}
     <div class="wrap in-block in-faq">
       <section>
         <label class="in-search" data-js hidden>
-          <span>搜索问题</span>
-          <input type="search" placeholder="试试“费用”“第一次”“在外地”" autocomplete="off">
+          <span>搜索问答</span>
+          <input type="search" placeholder="试试“费用”" autocomplete="off">
         </label>
-        <div class="faq-list"><details><summary><i aria-hidden="true">Q</i>我在外地，怎么帮爸妈安排上门服务？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>先和爸妈商量想请人帮哪件事。咨询时告诉我们所在区县、合适的上门时段和服务项目，再一起确认来人、费用和服务后的反馈方式。详细地址等双方确认安排后再提供。</p></details><details><summary><i aria-hidden="true">Q</i>第一次上门，爸妈怎么确认来的是谁？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>约好后，把服务人员的姓名、到达时间和核对方式告诉爸妈。遇到临时换人或信息不一致，先暂停接待，联系原来的顾问核实。</p></details><details><summary><i aria-hidden="true">Q</i>能先约一次，再决定要不要长期安排吗？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>可以在询价时选“先约一次”。先确认当次的时间、内容和总价。服务结束后听听爸妈的感受，再商量是否继续、多久来一次。</p></details><details><summary><i aria-hidden="true">Q</i>做饭和打扫能约在同一次吗？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>可以一起提出。做饭后的餐具和灶台收拾属于助餐时要谈清的内容。如果还想打扫房间或换洗床品，请把范围列出来，方便顾问核对人手、时间和费用。</p></details><details><summary><i aria-hidden="true">Q</i>爸妈不想拍照，我还能知道服务情况吗？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>可以先征得爸妈同意，约定用电话或文字说明完成的事项和下次要注意的地方。家人可以提前说好由谁接收、希望了解什么，无需把拍照作为前提。</p></details><details><summary><i aria-hidden="true">Q</i>实际服务和说好的不一样，找谁处理？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>请先告诉当次服务人员需要暂停或调整的事项，再联系原顾问。说明上门日期、原先约定和实际差异，方便核对记录并商量后续处理办法。</p></details></div>
+        <div class="faq-list"><details><summary><i aria-hidden="true">Q</i>我在外地，怎么帮爸妈安排上门服务？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>先和爸妈商量想请人帮哪件事。咨询时告诉我们所在区县、合适的上门时段和服务项目，再一起确认来人、费用和服务后的反馈方式。详细地址等双方确认安排后再提供。</p></details><details><summary><i aria-hidden="true">Q</i>第一次上门，爸妈怎么确认来的是谁？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>约好后，把服务人员的姓名、到达时间和核对方式告诉爸妈。遇到临时换人或信息不一致，先暂停接待，联系原来的顾问核实。</p></details><details><summary><i aria-hidden="true">Q</i>能先约一次，再决定要不要长期安排吗？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>可以在询价时选“先约一次”。先确认当次的时间、内容和总价。服务结束后听听爸妈的感受，再商量是否继续、多久来一次。</p></details><details><summary><i aria-hidden="true">Q</i>做饭和打扫能约在同一次吗？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>可以一起提出。做饭后的餐具和灶台收拾属于助餐时要谈清的内容。如果还想打扫房间或换洗床品，请把范围列出来，方便顾问核对人手、时间和费用。</p></details><details><summary><i aria-hidden="true">Q</i>爸妈不想拍照，我还能知道服务情况吗？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>可以先征得爸妈同意，约定用电话或文字说明完成的事项和下次要注意的地方。家人可以提前说好由谁接收、希望了解什么，无需把拍照作为前提。</p></details><details><summary><i aria-hidden="true">Q</i>实际服务和说好的不一样，找谁处理？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>请先告诉当次服务人员需要暂停或调整的事项，再联系原顾问。说明上门日期、原先约定和实际差异，方便核对记录并商量后续处理办法。</p></details><details><summary><i aria-hidden="true">Q</i>怎么确认爸妈家在服务范围内？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>先说城市和区县、想约的项目、希望上门的日期和时段。即使在同一区域，不同项目的人员安排也可能不同。等顾问确认能否安排，再商量具体地点。</p></details><details><summary><i aria-hidden="true">Q</i>上门一次多少钱，哪些费用要另算？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>询价时请顾问列出人数、时长、服务费和另付项目。比如请人做饭，买菜花的时间和食材费要分开问。再问一句“按刚才的安排，这一趟总共要付多少？”</p></details><details><summary><i aria-hidden="true">Q</i>第一次请人进家，怎样了解对方的经验？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>把最需要协助的步骤说具体，再问顾问拟安排的人员做过哪些类似工作、能否核实相关培训或资质。比如约助浴，就先确认洗护方式、需要几人到场、当天不方便洗时怎么处理。</p></details><details><summary><i aria-hidden="true">Q</i>暖心陪伴和上门看望怎么选？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>爸妈想找人一起散步、聊家常，可以了解暖心陪伴。子女暂时回不去，想托人探望、了解近况，可以了解上门看望。先问长辈愿不愿意见面，哪些事情可以告诉家人。</p></details><details><summary><i aria-hidden="true">Q</i>临时改期或取消，会产生费用吗？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>预约前问清最迟能在什么时候改期，人员出发前、在路上和到达后取消分别如何结算。安排有变，请尽早联系原顾问，核对新时间和可能发生的费用。</p></details><details><summary><i aria-hidden="true">Q</i>生成询价单就算预约成功了吗？<svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>生成询价单只是帮您整理问题，内容不会自动发给顾问。即使提交了回电申请，也要等双方确认服务内容、时间、人员和费用后，再请爸妈准备接待。</p></details></div>
         <p class="in-empty" role="status" hidden>暂时没有找到相关问题。换个词试试，或直接联系顾问。</p>
       </section>
       <aside class="in-pad">
@@ -720,7 +816,10 @@ svg{display:block;flex-shrink:0}
           <a class="text-link" href="../articles/">走进家属课堂 <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div><a class="btn" href="../#quote" >说说家里的需要 <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </aside>
-    </div></div></main><aside class="outro"><div class="wrap"><div><h2 class="serif">先从爸妈最需要的那件事开始</h2>
+    </div></div></main><nav class="mobile-contact" aria-label="快速咨询" hidden>
+    <a class="btn outline" href="tel:13905607789" aria-label="拨打咨询电话 13905607789"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>电话咨询</a>
+    <a class="btn" href="../#quote">填写询价单 <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </nav><aside class="outro"><div class="wrap"><div><h2 class="serif">先从爸妈最需要的那件事开始</h2>
     <p>一次陪诊、几顿午饭，或是定期照料，都可以先问问。</p></div>
     <a class="btn" href="../#quote">咨询上门安排 <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></aside>
     <footer class="site-foot"><div class="wrap">
@@ -736,15 +835,60 @@ svg{display:block;flex-shrink:0}
 (() => {
   const one = (selector,root=document) => root.querySelector(selector)
   const all = (selector,root=document) => [...root.querySelectorAll(selector)]
+  // Retry only the failed image. A matching picture source would otherwise win over img.src.
+  function retryImage(img) {
+    if (!(img instanceof HTMLImageElement) || !img.getAttribute('src')) return
+    const picture=img.closest('picture')
+    const attempt=Number(img.dataset.retried || 0)
+    if (attempt >= (picture ? 2 : 1)) return
+    const fallback=new URL(img.src,location.href)
+    if (!['http:','https:'].includes(fallback.protocol) || fallback.origin!==location.origin) return
+    img.dataset.retried=String(attempt+1)
+    setTimeout(()=>{
+      if (!img.isConnected || img.naturalWidth) return
+      fallback.searchParams.set('retry',String(attempt+1))
+      img.src=fallback.href
+      if (picture) all('source',picture).forEach(source=>source.removeAttribute('srcset'))
+    },700)
+  }
+  document.addEventListener('error',event=>retryImage(event.target),true)
+  all('img').filter(img=>img.complete && !img.naturalWidth).forEach(retryImage)
+
+  // Keep contact actions available on long pages, but clear the form and footer.
+  const contactBar=one('.mobile-contact')
+  if (contactBar && window.IntersectionObserver) {
+    const visible=new Set()
+    const observer=new IntersectionObserver(entries=>{
+      for (const entry of entries) {
+        if(entry.isIntersecting) visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
+      contactBar.hidden=visible.size>0
+    })
+    all('.site-head,.hero,#quote,.outro,.site-foot').forEach(el=>observer.observe(el))
+  }
   const menu = one('.menu-toggle')
   function toggleMenu(open) {
     menu.setAttribute('aria-expanded',String(open))
     menu.setAttribute('aria-label',open?'收起导航':'展开导航')
     one('.site-head').classList.toggle('open',open)
   }
-  menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded')!=='true')
+  menu.onclick = () => {
+    const open=menu.getAttribute('aria-expanded')!=='true'
+    toggleMenu(open)
+    // The navigation comes before the toggle in DOM order.
+    if(open) one('#navigation a').focus({preventScroll:true})
+  }
+  if(window.ResizeObserver) {
+    new ResizeObserver(()=>{
+      if(!menu.offsetWidth) toggleMenu(false)
+    }).observe(menu)
+  }
+  document.addEventListener('focusin',e=>{
+    if(menu.getAttribute('aria-expanded')==='true' && !e.target.closest('.site-head')) toggleMenu(false)
+  })
   document.addEventListener('click',e=>{
-    if (!e.target.closest('.site-head') || e.target.closest('nav a')) toggleMenu(false)
+    if (!e.target.closest('.site-head') || e.target.closest('.site-head a')) toggleMenu(false)
   })
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true') {toggleMenu(false);menu.focus()}
@@ -762,40 +906,70 @@ svg{display:block;flex-shrink:0}
     const large=button.getAttribute('aria-pressed')!=='true'
     applySize(large)
     try {localStorage.setItem(sizeKey,large?'1':'0')} catch {}
+    if (menu.getAttribute('aria-expanded')==='true') {
+      toggleMenu(false)
+      menu.focus({preventScroll:true})
+    }
   })
+  let recordChoice=''
   all('[data-record]').forEach(card=>{
     const select=one('select',card)
     function showRecord() {
       all('[data-example]',card).forEach(el=>el.hidden=el.dataset.example!==select.value)
     }
-    select.onchange=showRecord
+    select.onchange=()=>{recordChoice=select.value;showRecord()}
     showRecord()
   })
 
-  all('[data-quote]').forEach(link=>link.onclick=()=>{
-    const slugs=link.dataset.quote.split(',')
-    if (builder && link.getAttribute('href')==='#quote') {
-      // Keep existing selections when adding a service from the feedback section.
-      checks.forEach(c=>{
-        if (slugs.includes(c.dataset.service)) c.checked=true
-        if (c.dataset.service==='unsure') c.checked=false
-      })
-      one('.form-alert',builder).textContent=''
-      builder.hidden=false
-      review.hidden=sent.hidden=true
-      return
-    }
-    try { sessionStorage.setItem('fqbb.choice',link.dataset.quote) } catch {}
-  })
   const builder=one('#quote-builder')
-  if (!builder) return
+  const checks=all('#quote-builder [data-service]')
+  const detail=one('.in-intro [data-quote]')
+  const matches=one('#matches [data-quote]')
   const review=one('#quote-review'), contact=one('#lead-form'), sent=one('#quote-sent')
-  const checks=all('[data-service]',builder)
+  const back=one('[data-back]'), copy=one('[data-copy]')
+  all('a[href]').forEach(link=>{
+    const href=link.getAttribute('href')
+    const fees=/(?:^|\/)fees(?:\.html|\/)?$/.test(href)
+    if(!fees && !href.endsWith('#quote')) return
+    link.onclick=()=>{
+      if (builder && link.getAttribute('href')==='#quote') {
+        if (back.disabled) return
+        const choice=link.dataset.quote || (!checks.some(c=>c.checked) && recordChoice)
+        if (!choice) {
+          if (!sent.hidden) reveal(builder,checks[0])
+          return
+        }
+        const slugs=choice.split(',')
+        // Keep existing selections when adding a service from the feedback section.
+        checks.forEach(c=>{
+          if (slugs.includes(c.dataset.service)) c.checked=true
+          if (c.dataset.service==='unsure') c.checked=false
+        })
+        one('.form-alert',builder).textContent=''
+        builder.hidden=false
+        review.hidden=sent.hidden=true
+        return
+      }
+      // Keep intent through the header, footer and fees page without putting
+      // service choices, phone numbers or draft text into outgoing URLs.
+      const choice=link.dataset.quote || detail?.dataset.quote || matches?.dataset.quote ||
+        checks.filter(c=>c.checked).map(c=>c.dataset.service).join(',') || recordChoice
+      try {
+        if(choice) sessionStorage.setItem('fqbb.choice',JSON.stringify({choice,to:link.href}))
+        else sessionStorage.removeItem('fqbb.choice')
+      } catch {}
+    }
+  })
+  if (!builder) return
   function preselect(){
     try {
-      const slugs=(sessionStorage.getItem('fqbb.choice')||'').split(',')
+      const saved=sessionStorage.getItem('fqbb.choice')
+      if(!saved) return
       sessionStorage.removeItem('fqbb.choice')
-      if (location.hash==='#quote' && checks.some(c=>slugs.includes(c.dataset.service))) {
+      const {choice,to}=JSON.parse(saved)
+      if(to!==location.href) return
+      const slugs=choice.split(',')
+      if (checks.some(c=>slugs.includes(c.dataset.service))) {
         checks.forEach(c=>c.checked=slugs.includes(c.dataset.service))
         builder.hidden=false
         review.hidden=sent.hidden=true
@@ -811,7 +985,6 @@ svg{display:block;flex-shrink:0}
     one('.form-alert',builder).textContent=''
   })
   let request=null
-  const back=one('[data-back]'), copy=one('[data-copy]')
   function reveal(target,focusTarget) {
     ;[builder,review,sent].forEach(panel=>panel.hidden=target!==panel)
     focusTarget.focus({preventScroll:true})
@@ -825,14 +998,16 @@ svg{display:block;flex-shrink:0}
       checks[0].focus()
       return
     }
-    if (/\d{7}/.test(area)) {
+    if (/\d{7}/.test(area.normalize('NFKC').replace(/[\s()+-]/g,''))) {
       one('.form-alert',builder).textContent='这里仅填写城市或区县，请勿填写电话或详细地址。'
       builder.elements.area.focus()
       return
     }
     const plan=data.get('plan')
     request={services,plan,area}
-    one('.review-text').textContent=`您好，我想为爸妈咨询上门养老服务。${area?'所在区域是'+area+'。':''}${services[0]==='还没想好'?'具体项目还没想好，希望听听建议。':'想了解'+services.join('、')+'，'+plan+'。'}请问能否上门、由谁来、一次多长时间、包含哪些服务？想先确认总价、另付项目和改约规则。`
+    const needs=services[0]==='还没想好'?'具体项目还没想好，打算'+plan+'，希望听听建议。':'想了解'+services.join('、')+'，'+plan+'。'
+    one('.review-text').textContent=`您好，我想为爸妈咨询上门养老服务。${area?'所在区域是'+area+'。':''}${needs}请问能否上门、由谁来、一次多长时间、包含哪些服务？想先确认总价、另付项目和改约规则。`
+    one('.form-alert',contact).textContent=''
     one('span',copy).textContent='复制询价单'
     reveal(review,one('h3',review))
   }
@@ -851,7 +1026,7 @@ svg{display:block;flex-shrink:0}
       one('span',copy).textContent='已选中，请手动复制'
     }
   }
-  contact.onsubmit=e=>{ e.preventDefault(); if(!request || !contact.elements.consent.checked) return; contact.reset(); builder.reset(); request=null; reveal(sent,sent) }
+  contact.onsubmit=e=>{ e.preventDefault(); if(!request || !contact.elements.consent.checked) return; contact.reset(); builder.reset(); recordChoice=""; request=null; reveal(sent,sent) }
   one('[data-reset]').onclick=()=>reveal(builder,checks[0])
 })()
 </script>
@@ -876,9 +1051,15 @@ svg{display:block;flex-shrink:0}
       const url = new URL(location.href);
       url.searchParams.delete('need');
       for (const need of needs) url.searchParams.append('need', need);
-      try {history.replaceState(history.state, '', url)} catch {}
+      try {history.replaceState(history.state, '', url)} catch { /* Some embedded browsers disallow history changes. */ }
     }
-    const selected=new URL(location.href).searchParams.getAll('need'); if(selected.length){chooser.querySelectorAll('input').forEach(input=>input.checked=selected.includes(input.value));filterServices()} chooser.addEventListener('change', filterServices);
+    chooser.addEventListener('change', () => filterServices());
+    // Resume a filtered list on static hosting as well as server-rendered pages.
+    const selected=new URL(location.href).searchParams.getAll('need');
+    if (selected.length) {
+      chooser.querySelectorAll('[name="need"]').forEach(input => { input.checked = selected.includes(input.value); });
+      filterServices();
+    }
     chooser.addEventListener('submit', event => {
       event.preventDefault();
       filterServices();
@@ -933,8 +1114,11 @@ svg{display:block;flex-shrink:0}
     const all = [...root.querySelectorAll('.faq-list details')];
     const empty = root.querySelector('.in-empty');
     function filterQuestions() {
-      const query = search.value.trim().toLowerCase();
-      all.forEach(item => { item.hidden = !item.textContent.toLowerCase().includes(query); });
+      const words = search.value.trim().toLowerCase().split(/[\s，,]+/).filter(Boolean);
+      all.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.hidden = !words.every(word => text.includes(word));
+      });
       empty.hidden = all.some(item => !item.hidden);
     }
     search.addEventListener('input', filterQuestions);
