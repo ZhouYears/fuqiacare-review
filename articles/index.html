@@ -217,7 +217,8 @@ h1,h2,h3,.faq-list summary,.guide strong,.subline,.quick small,.hero-copy>p,.out
 .foot-main nav,.foot-contact{gap:2rem;flex-wrap:wrap}
 .to-top{font-weight:400}
 .foot-contact{margin:1em 0;gap:1.4em}
-.fine-print{display:flex;justify-content:space-between;gap:1em;border-top:1px solid #ffffff2e;color:#d1e4da;padding-top:1.1rem;margin-top:.65rem;font-size:.81rem}
+.fine-print{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4em 1.65em;border-top:1px solid #ffffff2e;color:#d1e4da;padding-top:1.1rem;margin-top:.65rem;font-size:.81rem}
+.site-credit{white-space:nowrap}
 .not-found{padding:7rem 0;text-align:center}
 .not-found p{margin:1.2em 0 2em}
 /* Large text and responsive layout */
@@ -318,7 +319,7 @@ h1,h2,h3,.faq-list summary,.guide strong,.subline,.quick small,.hero-copy>p,.out
  .q-options:not(.plans){grid-template-columns:repeat(4,1fr)}
  .foot-main,.outro .wrap{flex-wrap:wrap;gap:1.5rem}
  .foot-main nav{order:3;width:100%;gap:.8em 1.5em}
- .fine-print{flex-direction:column;margin-top:1.4rem;gap:.35rem}
+ .fine-print{margin-top:1.4rem;gap:.4em 1.25em}
  .outro .wrap{justify-content:center;text-align:center}
  .large .service-deck{grid-template-columns:1fr 1fr}
 }
@@ -853,8 +854,11 @@ h1,h2,h3,.faq-list summary,.guide strong,.subline,.quick small,.hero-copy>p,.out
       <div class="foot-contact">
       <a href="tel:13905607789">咨询电话　13905607789</a>
       </div>
-      <div class="fine-print"><span>© 2026 福洽百帮</span>
-      <span>场景图片由 AI 生成，服务范围、人员及费用以双方确认为准。</span></div>
+      <div class="fine-print">
+        <span>© 2026 福洽百帮</span>
+        <a class="site-credit" href="https://sailink.cn/" target="_blank" rel="noopener noreferrer">技术支持：会帆科技Sailink</a>
+
+      </div>
     </div></footer><script>
 (() => {
   const one = (selector,root=document) => root.querySelector(selector)
